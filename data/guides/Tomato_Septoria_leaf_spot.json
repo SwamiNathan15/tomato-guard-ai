@@ -1,0 +1,14 @@
+{
+  "disease": "Tomato_Septoria_leaf_spot",
+  "symptoms": [],
+  "organic_options": [
+    "Remove fallen infected leaves.",
+    "Apply copper-based fungicides.",
+    "Rotate crops every 2–3 years."
+  ],
+  "chemical_options": [],
+  "prevention": [],
+  "when_to_call_expert": "",
+  "reviewed_by": null,
+  "reviewed_on": null
+}

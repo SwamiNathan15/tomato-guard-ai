@@ -1,0 +1,14 @@
+{
+  "disease": "Tomato_Early_blight",
+  "symptoms": [],
+  "organic_options": [
+    "Prune lower leaves to improve airflow.",
+    "Apply neem oil or baking soda spray.",
+    "Use mulch to prevent soil splash."
+  ],
+  "chemical_options": [],
+  "prevention": [],
+  "when_to_call_expert": "",
+  "reviewed_by": null,
+  "reviewed_on": null
+}

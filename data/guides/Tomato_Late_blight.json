@@ -1,0 +1,14 @@
+{
+  "disease": "Tomato_Late_blight",
+  "symptoms": [],
+  "organic_options": [
+    "Remove infected plants immediately.",
+    "Apply copper spray preventively.",
+    "Ensure wide plant spacing."
+  ],
+  "chemical_options": [],
+  "prevention": [],
+  "when_to_call_expert": "",
+  "reviewed_by": null,
+  "reviewed_on": null
+}

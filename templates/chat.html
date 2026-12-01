@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tomato Guard AI - Follow-up</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 36px auto; padding: 0 16px; }
+    label { display: block; margin-top: 16px; }
+    input, select, textarea, button { box-sizing: border-box; font: inherit; margin-top: 6px; padding: 10px; width: 100%; }
+    button { cursor: pointer; }
+    #output { margin-top: 20px; white-space: pre-wrap; }
+    .review-note { color: #7a4b00; }
+  </style>
+</head>
+<body>
+  <h1>Tomato Guard AI follow-up</h1>
+  <p>Use the scan ID returned by <code>/api/diagnose</code>. Chat requires a reviewed guide.</p>
+  <p class="review-note">Tamil text needs native-speaker review.</p>
+
+  <form id="chatForm">
+    <label for="scanId">Scan ID</label>
+    <input id="scanId" name="scan_id" required>
+
+    <label for="language">Language</label>
+    <select id="language" name="language">
+      <option value="en">English</option>
+      <option value="ta">Tamil (needs native-speaker review)</option>
+    </select>
+
+    <button type="submit">Ask follow-up questions</button>
+  </form>
+
+  <section id="answerSection" hidden>
+    <h2>Follow-up questions</h2>
+    <ol id="questions"></ol>
+    <label for="answers">Your answers (one per line)</label>
+    <textarea id="answers" rows="4"></textarea>
+    <button id="planButton" type="button">Build plan from reviewed guide</button>
+  </section>
+
+  <pre id="output" role="status"></pre>
+
+  <script>
+    const form = document.getElementById("chatForm");
+    const answerSection = document.getElementById("answerSection");
+    const output = document.getElementById("output");
+
+    async function sendChat(answers) {
+      const payload = {
+        scan_id: document.getElementById("scanId").value.trim(),
+        language: document.getElementById("language").value
+      };
+      if (answers) payload.answers = answers;
+
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(payload)
+      });
+      const data = await response.json();
+      output.textContent = JSON.stringify(data, null, 2);
+
+      const questionList = document.getElementById("questions");
+      questionList.replaceChildren();
+      if (data.questions) {
+        for (const question of data.questions) {
+          const item = document.createElement("li");
+          item.textContent = question;
+          questionList.appendChild(item);
+        }
+      }
+      answerSection.hidden = !data.questions || data.questions.length === 0;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      await sendChat();
+    });
+
+    document.getElementById("planButton").addEventListener("click", async () => {
+      const answers = document.getElementById("answers").value
+        .split("\n")
+        .map((answer) => answer.trim())
+        .filter(Boolean);
+      await sendChat(answers);
+    });
+  </script>
+</body>
+</html>

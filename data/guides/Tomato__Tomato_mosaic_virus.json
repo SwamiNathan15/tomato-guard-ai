@@ -1,0 +1,14 @@
+{
+  "disease": "Tomato__Tomato_mosaic_virus",
+  "symptoms": [],
+  "organic_options": [
+    "Disinfect tools regularly.",
+    "Remove infected plants.",
+    "Control aphids and weeds."
+  ],
+  "chemical_options": [],
+  "prevention": [],
+  "when_to_call_expert": "",
+  "reviewed_by": null,
+  "reviewed_on": null
+}

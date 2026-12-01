@@ -1,0 +1,14 @@
+{
+  "disease": "Tomato__Target_Spot",
+  "symptoms": [],
+  "organic_options": [
+    "Remove infected debris.",
+    "Improve air circulation.",
+    "Avoid excess nitrogen fertilizer."
+  ],
+  "chemical_options": [],
+  "prevention": [],
+  "when_to_call_expert": "",
+  "reviewed_by": null,
+  "reviewed_on": null
+}

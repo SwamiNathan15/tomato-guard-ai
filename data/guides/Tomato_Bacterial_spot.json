@@ -1,0 +1,14 @@
+{
+  "disease": "Tomato_Bacterial_spot",
+  "symptoms": [],
+  "organic_options": [
+    "Spray with a copper-based organic fungicide.",
+    "Remove and destroy infected plant parts.",
+    "Avoid overhead watering."
+  ],
+  "chemical_options": [],
+  "prevention": [],
+  "when_to_call_expert": "",
+  "reviewed_by": null,
+  "reviewed_on": null
+}
